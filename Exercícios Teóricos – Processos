@@ -1,0 +1,55 @@
+Responder o questionário abaixo em seu GitHub (individual). Coloque as perguntas e respostas.
+
+Exercícios Teóricos – Processos
+
+1. Qual a diferença entre programa e processo?
+Um programa é um conjunto de instruções armazenadas em disco, de forma estática. Já um processo é a execução de um programa, com recursos do sistema operacional alocados (CPU, memória, arquivos, etc.).
+
+2. Quais são os estados de um processo e quando ocorrem as transições?
+Os estados de um processo são:
+Novo: processo acabou de ser criado.
+Pronto: aguardando a CPU.
+Executando: em uso da CPU.
+Bloqueado: aguardando evento ou recurso.
+Encerrado: finalizou sua execução.
+As transições ocorrem quando o processo é admitido, escalonado, preemptado, solicita recursos, recebe eventos ou termina.
+
+3. O que contém um Process Control Block (PCB)?
+O PCB armazena informações de controle do processo, como: identificador (PID), estado, registradores da CPU, contador de programa, informações de escalonamento, dados de memória e arquivos abertos.
+
+4. O que acontece com os recursos de um processo quando ele termina?
+Todos os recursos alocados (memória, arquivos, dispositivos) são liberados pelo sistema operacional para que possam ser usados por outros processos. O PCB é removido da tabela de processos.
+
+5. Qual a diferença entre fork() e exec() no UNIX?
+O comando fork() cria um novo processo, que é cópia de um processo pai. Já o exec() substitui a imagem do processo em execução por um novo programa, mantendo o mesmo PID.
+
+6. Como funciona a hierarquia de processos em UNIX?
+No UNIX, os processos formam uma árvore. Todo processo (exceto o inicial init ou systemd) é criado por outro processo pai. O pai pode acompanhar a execução, aguardar a finalização ou encerrar processos filhos.
+
+7. Compare memória compartilhada e troca de mensagens (IPC).
+Na memória compartilhada, os processos acessam uma mesma região de memória, o que torna a comunicação rápida, mas exige mecanismos de sincronização. Na troca de mensagens, os processos enviam dados via chamadas ao kernel, sendo mais simples e segura, porém mais lenta.
+
+8. Cite exemplos de chamadas de sistema usadas em IPC.
+Exemplos: pipe(), msgsnd(), msgrcv(), shmget(), shmat(), semget(), semop(), socket(), send() e recv().
+
+9. Por que é importante que o sistema operacional faça gerenciamento de processos?
+Para garantir o uso eficiente dos recursos do sistema, evitar conflitos de acesso, permitir multiprogramação e concorrência, além de manter isolamento e segurança entre processos.
+
+10. Explique a diferença entre processos independentes e processos cooperativos.
+Processos independentes não compartilham dados nem interagem entre si. Já os cooperativos interagem, trocam informações e podem depender uns dos outros, como ocorre em sistemas cliente-servidor.
+
+11. O que é um processo zumbi em UNIX/Linux?
+É um processo que já terminou sua execução, mas cujo pai não coletou seu status de término com wait(). Nesse caso, o PCB permanece na tabela de processos até ser liberado.
+
+12. Explique a diferença entre chamadas bloqueantes e não bloqueantes em IPC.
+Em chamadas bloqueantes, o processo fica parado até que a operação seja concluída. Já em chamadas não bloqueantes, o processo continua a execução mesmo que a operação ainda não tenha terminado.
+
+13. Qual a diferença entre processo pesado (process) e thread (processo leve)?
+Um processo possui espaço de memória próprio e recursos independentes. Uma thread compartilha recursos do processo (como memória), mas tem registradores e pilha próprios, permitindo maior eficiência na execução.
+
+14. Por que sistemas operacionais multiprogramados precisam de troca de contexto (context switch)?
+Porque o SO precisa alternar a execução entre processos, dando a ilusão de paralelismo e garantindo que a CPU seja aproveitada enquanto outros processos estão bloqueados.
+
+15. Cite vantagens e desvantagens da comunicação via memória compartilhada.
+Como vantagens temos a alta velocidade de comunicação e facilidade para transmitir grandes volumes de dados.
+Entretanto, temos como desvantagens a necessidade de sincronização (semáforos, mutex), maior complexidade de programação e risco de condições de corrida.
